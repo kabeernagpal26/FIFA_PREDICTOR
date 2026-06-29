@@ -1,0 +1,13 @@
+Hyperparameter Tuning Report
+============================
+Baseline Accuracy (2022 Set): 0.4531
+Tuned Accuracy (2022 Set):    0.4844
+Accuracy Improvement:         +0.0312
+
+Best Parameter Set Found:
+{'n_estimators': 300, 'min_samples_split': 2, 'min_samples_leaf': 4, 'max_features': 'log2', 'max_depth': 3}
+
+Best Cross-Validation Score (Accuracy): 0.5800
+
+Note: The tuned model is saved in outputs/tuned_rf_classifier.pkl. 
+The core pipeline (app.py) remains unaffected to guarantee stability.

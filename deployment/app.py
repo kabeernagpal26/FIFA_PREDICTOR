@@ -230,6 +230,44 @@ if st.button("⚽ Predict Match Outcome", use_container_width=True):
         ax.text(bar.get_x() + bar.get_width()/2, yval + 2, f'{yval}%', ha='center', fontweight='bold', fontsize=11)
         
     st.pyplot(fig)
+    
+    # Phase 5: Team Insights & Historical Statistics (Bonus Feature)
+    try:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        clusters_path = os.path.join(base_dir, 'outputs', 'country_clusters.csv')
+        if not os.path.exists(clusters_path):
+            clusters_path = 'outputs/country_clusters.csv'
+            
+        if os.path.exists(clusters_path):
+            clusters_df = pd.read_csv(clusters_path)
+            
+            with st.expander("🔍 Team Insights & Historical Statistics"):
+                st.markdown("Discover the clustering tier and historical performance of each team, powered by K-Means unsupervised learning.")
+                
+                h_stats = clusters_df[clusters_df['Team'] == home_team]
+                a_stats = clusters_df[clusters_df['Team'] == away_team]
+                
+                i_col1, i_col2 = st.columns(2)
+                
+                with i_col1:
+                    st.markdown(f"**{home_team}**")
+                    if not h_stats.empty:
+                        st.markdown(f"- **Tier:** `{h_stats.iloc[0]['Tier']}`")
+                        st.markdown(f"- **Win Ratio:** {h_stats.iloc[0]['Win_Ratio']:.2%}")
+                        st.markdown(f"- **Historical Goal Diff:** {h_stats.iloc[0]['Goal_Difference']}")
+                    else:
+                        st.write("Insufficient historical data for clustering.")
+                        
+                with i_col2:
+                    st.markdown(f"**{away_team}**")
+                    if not a_stats.empty:
+                        st.markdown(f"- **Tier:** `{a_stats.iloc[0]['Tier']}`")
+                        st.markdown(f"- **Win Ratio:** {a_stats.iloc[0]['Win_Ratio']:.2%}")
+                        st.markdown(f"- **Historical Goal Diff:** {a_stats.iloc[0]['Goal_Difference']}")
+                    else:
+                        st.write("Insufficient historical data for clustering.")
+    except Exception as e:
+        pass
 
 st.markdown("---")
 st.caption("Built with ❤️ using scikit-learn + Streamlit | FIFA WC 2026 Prediction Project | Real Data Edition")
